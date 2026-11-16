@@ -160,6 +160,388 @@ export type Database = {
         }
         Relationships: []
       }
+      ent_app_settings: {
+        Row: {
+          app_name: string | null
+          created_at: string | null
+          id: string
+          logo_url: string | null
+          primary_color: string | null
+        }
+        Insert: {
+          app_name?: string | null
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          primary_color?: string | null
+        }
+        Update: {
+          app_name?: string | null
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          primary_color?: string | null
+        }
+        Relationships: []
+      }
+      ent_categories: {
+        Row: {
+          created_at: string | null
+          created_by: string | null
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      ent_exercises: {
+        Row: {
+          category_id: string | null
+          created_at: string | null
+          created_by: string | null
+          design_data: Json | null
+          dimensions: string | null
+          explanation: string | null
+          favorite: boolean
+          id: string
+          image_url: string | null
+          instructions: string | null
+          material: string | null
+          name: string
+          objective: string | null
+          observations: string | null
+          partial_time: string | null
+          players: string | null
+          repetitions: string | null
+          rest_time: string | null
+          source_file: string | null
+          subcategory_id: string | null
+          total_time: string | null
+          updated_at: string | null
+          video_url: string | null
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          design_data?: Json | null
+          dimensions?: string | null
+          explanation?: string | null
+          favorite?: boolean
+          id?: string
+          image_url?: string | null
+          instructions?: string | null
+          material?: string | null
+          name: string
+          objective?: string | null
+          observations?: string | null
+          partial_time?: string | null
+          players?: string | null
+          repetitions?: string | null
+          rest_time?: string | null
+          source_file?: string | null
+          subcategory_id?: string | null
+          total_time?: string | null
+          updated_at?: string | null
+          video_url?: string | null
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          design_data?: Json | null
+          dimensions?: string | null
+          explanation?: string | null
+          favorite?: boolean
+          id?: string
+          image_url?: string | null
+          instructions?: string | null
+          material?: string | null
+          name?: string
+          objective?: string | null
+          observations?: string | null
+          partial_time?: string | null
+          players?: string | null
+          repetitions?: string | null
+          rest_time?: string | null
+          source_file?: string | null
+          subcategory_id?: string | null
+          total_time?: string | null
+          updated_at?: string | null
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ent_exercises_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "ent_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ent_exercises_subcategory_id_fkey"
+            columns: ["subcategory_id"]
+            isOneToOne: false
+            referencedRelation: "ent_subcategories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ent_imports: {
+        Row: {
+          created_at: string | null
+          created_by: string | null
+          exercises_detected: number | null
+          exercises_imported: number | null
+          file_type: string | null
+          filename: string | null
+          id: string
+          status: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          created_by?: string | null
+          exercises_detected?: number | null
+          exercises_imported?: number | null
+          file_type?: string | null
+          filename?: string | null
+          id?: string
+          status?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          created_by?: string | null
+          exercises_detected?: number | null
+          exercises_imported?: number | null
+          file_type?: string | null
+          filename?: string | null
+          id?: string
+          status?: string | null
+        }
+        Relationships: []
+      }
+      ent_profiles: {
+        Row: {
+          created_at: string | null
+          email: string | null
+          full_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      ent_session_exercises: {
+        Row: {
+          created_at: string | null
+          duration: number | null
+          exercise_id: string
+          id: string
+          observations: string | null
+          position: number
+          repetitions: string | null
+          rest_time: string | null
+          series: string | null
+          session_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          duration?: number | null
+          exercise_id: string
+          id?: string
+          observations?: string | null
+          position?: number
+          repetitions?: string | null
+          rest_time?: string | null
+          series?: string | null
+          session_id: string
+        }
+        Update: {
+          created_at?: string | null
+          duration?: number | null
+          exercise_id?: string
+          id?: string
+          observations?: string | null
+          position?: number
+          repetitions?: string | null
+          rest_time?: string | null
+          series?: string | null
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ent_session_exercises_exercise_id_fkey"
+            columns: ["exercise_id"]
+            isOneToOne: false
+            referencedRelation: "ent_exercises"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ent_session_exercises_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "ent_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ent_sessions: {
+        Row: {
+          age_category: string | null
+          created_at: string | null
+          created_by: string | null
+          date: string | null
+          id: string
+          name: string
+          objective: string | null
+          observations: string | null
+          planned_duration: number | null
+          team: string | null
+          team_id: string | null
+        }
+        Insert: {
+          age_category?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          date?: string | null
+          id?: string
+          name: string
+          objective?: string | null
+          observations?: string | null
+          planned_duration?: number | null
+          team?: string | null
+          team_id?: string | null
+        }
+        Update: {
+          age_category?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          date?: string | null
+          id?: string
+          name?: string
+          objective?: string | null
+          observations?: string | null
+          planned_duration?: number | null
+          team?: string | null
+          team_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ent_sessions_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "ent_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ent_subcategories: {
+        Row: {
+          category_id: string
+          created_at: string | null
+          created_by: string | null
+          id: string
+          name: string
+        }
+        Insert: {
+          category_id: string
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          category_id?: string
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ent_subcategories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "ent_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ent_teams: {
+        Row: {
+          category: string | null
+          created_at: string | null
+          created_by: string | null
+          crest_url: string | null
+          id: string
+          name: string
+          primary_color: string | null
+          season: string | null
+          secondary_color: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          crest_url?: string | null
+          id?: string
+          name: string
+          primary_color?: string | null
+          season?: string | null
+          secondary_color?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          crest_url?: string | null
+          id?: string
+          name?: string
+          primary_color?: string | null
+          season?: string | null
+          secondary_color?: string | null
+        }
+        Relationships: []
+      }
+      ent_user_roles: {
+        Row: {
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       fcf_competitions: {
         Row: {
           club_id: string | null
@@ -857,6 +1239,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ent_is_admin: { Args: never; Returns: boolean }
       get_shared_training_session: { Args: { _token: string }; Returns: Json }
     }
     Enums: {
