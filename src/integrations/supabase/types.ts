@@ -831,6 +831,185 @@ export type Database = {
           },
         ]
       }
+      plan_events: {
+        Row: {
+          attendance_actual: number | null
+          attendance_expected: number | null
+          available_dates: string[]
+          club_id: string
+          created_at: string
+          date: string
+          duration_min: number | null
+          end_date: string | null
+          ent_session_id: string | null
+          id: string
+          intensity: string | null
+          kind: string
+          match_situations: string | null
+          notes: string | null
+          objective: string | null
+          opponent: string | null
+          opponent_level: string | null
+          physical: string | null
+          plan_key: string | null
+          priority: string | null
+          reason: string | null
+          recovery: string | null
+          season: string
+          session_type: string | null
+          source: string
+          start_time: string | null
+          status: string
+          tactical: string | null
+          technical: string | null
+          title: string | null
+          updated_at: string
+          user_id: string
+          venue: string | null
+        }
+        Insert: {
+          attendance_actual?: number | null
+          attendance_expected?: number | null
+          available_dates?: string[]
+          club_id: string
+          created_at?: string
+          date: string
+          duration_min?: number | null
+          end_date?: string | null
+          ent_session_id?: string | null
+          id?: string
+          intensity?: string | null
+          kind: string
+          match_situations?: string | null
+          notes?: string | null
+          objective?: string | null
+          opponent?: string | null
+          opponent_level?: string | null
+          physical?: string | null
+          plan_key?: string | null
+          priority?: string | null
+          reason?: string | null
+          recovery?: string | null
+          season: string
+          session_type?: string | null
+          source?: string
+          start_time?: string | null
+          status?: string
+          tactical?: string | null
+          technical?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+          venue?: string | null
+        }
+        Update: {
+          attendance_actual?: number | null
+          attendance_expected?: number | null
+          available_dates?: string[]
+          club_id?: string
+          created_at?: string
+          date?: string
+          duration_min?: number | null
+          end_date?: string | null
+          ent_session_id?: string | null
+          id?: string
+          intensity?: string | null
+          kind?: string
+          match_situations?: string | null
+          notes?: string | null
+          objective?: string | null
+          opponent?: string | null
+          opponent_level?: string | null
+          physical?: string | null
+          plan_key?: string | null
+          priority?: string | null
+          reason?: string | null
+          recovery?: string | null
+          season?: string
+          session_type?: string | null
+          source?: string
+          start_time?: string | null
+          status?: string
+          tactical?: string | null
+          technical?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string
+          venue?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_events_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plan_events_ent_session_id_fkey"
+            columns: ["ent_session_id"]
+            isOneToOne: false
+            referencedRelation: "ent_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plan_settings: {
+        Row: {
+          category: string | null
+          club_id: string
+          created_at: string
+          id: string
+          season: string
+          squad_size: number | null
+          strategy: string
+          thresholds: Json
+          training_days: number[]
+          training_duration: number
+          training_time: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string | null
+          club_id: string
+          created_at?: string
+          id?: string
+          season: string
+          squad_size?: number | null
+          strategy?: string
+          thresholds?: Json
+          training_days?: number[]
+          training_duration?: number
+          training_time?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          category?: string | null
+          club_id?: string
+          created_at?: string
+          id?: string
+          season?: string
+          squad_size?: number | null
+          strategy?: string
+          thresholds?: Json
+          training_days?: number[]
+          training_duration?: number
+          training_time?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_settings_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       players: {
         Row: {
           created_at: string

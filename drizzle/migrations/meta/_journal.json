@@ -15,6 +15,13 @@
       "when": 1795678390880,
       "tag": "0001_add_club_archived_at",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795693171982,
+      "tag": "0002_plan_planificacion_deportiva",
+      "breakpoints": true
     }
   ]
 }
