@@ -123,6 +123,7 @@ export type Database = {
       }
       clubs: {
         Row: {
+          archived_at: string | null
           created_at: string
           crest_url: string | null
           fcf_url: string | null
@@ -135,6 +136,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          archived_at?: string | null
           created_at?: string
           crest_url?: string | null
           fcf_url?: string | null
@@ -147,6 +149,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          archived_at?: string | null
           created_at?: string
           crest_url?: string | null
           fcf_url?: string | null
