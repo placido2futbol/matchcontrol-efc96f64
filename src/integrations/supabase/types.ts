@@ -1045,6 +1045,161 @@ export type Database = {
           },
         ]
       }
+      portal_access: {
+        Row: {
+          active: boolean
+          club_id: string
+          created_at: string
+          dorsal: string | null
+          id: string
+          last_seen_at: string | null
+          player_id: string | null
+          player_name: string
+          season: string
+          team_id: string | null
+          token: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          club_id: string
+          created_at?: string
+          dorsal?: string | null
+          id?: string
+          last_seen_at?: string | null
+          player_id?: string | null
+          player_name: string
+          season: string
+          team_id?: string | null
+          token?: string
+          user_id?: string
+        }
+        Update: {
+          active?: boolean
+          club_id?: string
+          created_at?: string
+          dorsal?: string | null
+          id?: string
+          last_seen_at?: string | null
+          player_id?: string | null
+          player_name?: string
+          season?: string
+          team_id?: string | null
+          token?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_access_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_access_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_access_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_settings: {
+        Row: {
+          club_id: string
+          id: string
+          notice: string | null
+          notice_at: string | null
+          season: string
+          show_callup_list: boolean
+          show_lineup: boolean
+          show_stats: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          club_id: string
+          id?: string
+          notice?: string | null
+          notice_at?: string | null
+          season: string
+          show_callup_list?: boolean
+          show_lineup?: boolean
+          show_stats?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          club_id?: string
+          id?: string
+          notice?: string | null
+          notice_at?: string | null
+          season?: string
+          show_callup_list?: boolean
+          show_lineup?: boolean
+          show_stats?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_settings_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_shares: {
+        Row: {
+          club_id: string
+          created_at: string
+          id: string
+          kind: string
+          ref_id: string
+          season: string
+          title: string | null
+          user_id: string
+        }
+        Insert: {
+          club_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          ref_id: string
+          season: string
+          title?: string | null
+          user_id?: string
+        }
+        Update: {
+          club_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          ref_id?: string
+          season?: string
+          title?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_shares_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -1423,6 +1578,8 @@ export type Database = {
     Functions: {
       ent_is_admin: { Args: never; Returns: boolean }
       get_shared_training_session: { Args: { _token: string }; Returns: Json }
+      portal_get: { Args: { _token: string }; Returns: Json }
+      portal_norm: { Args: { _s: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never
