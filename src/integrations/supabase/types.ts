@@ -1055,6 +1055,7 @@ export type Database = {
           last_seen_at: string | null
           player_id: string | null
           player_name: string
+          role: string
           season: string
           team_id: string | null
           token: string
@@ -1069,6 +1070,7 @@ export type Database = {
           last_seen_at?: string | null
           player_id?: string | null
           player_name: string
+          role?: string
           season: string
           team_id?: string | null
           token?: string
@@ -1083,6 +1085,7 @@ export type Database = {
           last_seen_at?: string | null
           player_id?: string | null
           player_name?: string
+          role?: string
           season?: string
           team_id?: string | null
           token?: string

@@ -29,6 +29,13 @@
       "when": 1795765874804,
       "tag": "0003_portal_jugador",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795766805409,
+      "tag": "0004_portal_board_role",
+      "breakpoints": true
     }
   ]
 }
