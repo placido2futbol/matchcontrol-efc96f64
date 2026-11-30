@@ -1346,6 +1346,41 @@ export type Database = {
           },
         ]
       }
+      stats_hidden_players: {
+        Row: {
+          club_id: string
+          created_at: string
+          id: string
+          player_name: string
+          season: string
+          user_id: string
+        }
+        Insert: {
+          club_id: string
+          created_at?: string
+          id?: string
+          player_name: string
+          season: string
+          user_id?: string
+        }
+        Update: {
+          club_id?: string
+          created_at?: string
+          id?: string
+          player_name?: string
+          season?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stats_hidden_players_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tactical_boards: {
         Row: {
           club_id: string | null
