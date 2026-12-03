@@ -43,6 +43,13 @@
       "when": 1796023092743,
       "tag": "0005_stats_hidden_players",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796308250377,
+      "tag": "0006_add_match_is_friendly",
+      "breakpoints": true
     }
   ]
 }

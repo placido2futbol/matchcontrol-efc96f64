@@ -1,0 +1,1 @@
+alter table public.matches add column if not exists is_friendly boolean not null default false;

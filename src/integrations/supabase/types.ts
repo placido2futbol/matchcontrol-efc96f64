@@ -778,6 +778,7 @@ export type Database = {
           home_team_id: string | null
           home_team_name: string
           id: string
+          is_friendly: boolean
           match_date: string | null
           match_time: string | null
           season: string
@@ -798,6 +799,7 @@ export type Database = {
           home_team_id?: string | null
           home_team_name?: string
           id?: string
+          is_friendly?: boolean
           match_date?: string | null
           match_time?: string | null
           season?: string
@@ -817,6 +819,7 @@ export type Database = {
           home_team_id?: string | null
           home_team_name?: string
           id?: string
+          is_friendly?: boolean
           match_date?: string | null
           match_time?: string | null
           season?: string
