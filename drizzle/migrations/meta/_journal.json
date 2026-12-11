@@ -50,6 +50,13 @@
       "when": 1796308250377,
       "tag": "0006_add_match_is_friendly",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797021382087,
+      "tag": "0007_portal_friendly_matches_removed_training",
+      "breakpoints": true
     }
   ]
 }
