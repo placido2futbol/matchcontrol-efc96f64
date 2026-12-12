@@ -302,7 +302,7 @@ begin
   foreach t in array array['fantasy_settings', 'fantasy_rounds', 'fantasy_player_scores', 'fantasy_manager_scores', 'fantasy_awards',
     'fantasy_badges', 'fantasy_player_badges', 'fantasy_challenges', 'fantasy_notifications', 'fantasy_posts'] loop
     execute format('drop policy if exists "%s_owner" on public.%I', t, t);
-    execute format('create policy "%s_owner" on public.%I for all to authenticated using ((select public.fantasy_owns(club_id))) with check ((select public.fantasy_owns(club_id)))', t, t);
+    execute format('create policy "%s_owner" on public.%I for all to authenticated using (public.fantasy_owns(club_id)) with check (public.fantasy_owns(club_id))', t, t);
   end loop;
 end $$;
 
@@ -331,7 +331,7 @@ create policy "fantasy_reports_owner" on public.fantasy_reports for all to authe
 
 -- Audit log: the coach can read his club's entries; nobody can change them through the API
 drop policy if exists "fantasy_audit_owner_read" on public.fantasy_audit_logs;
-create policy "fantasy_audit_owner_read" on public.fantasy_audit_logs for select to authenticated using ((select public.fantasy_owns(club_id)));
+create policy "fantasy_audit_owner_read" on public.fantasy_audit_logs for select to authenticated using (public.fantasy_owns(club_id));
 
 -- fantasy_votes, fantasy_nominations: no policies at all (private; only the functions below).
 
@@ -936,7 +936,7 @@ declare
   round uuid := gen_random_uuid();
   other_round uuid := gen_random_uuid();
   access uuid := gen_random_uuid();
-  token text := encode(gen_random_bytes(32), 'hex');
+  token text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
   result jsonb;
   failed boolean;
 begin

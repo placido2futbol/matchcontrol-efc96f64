@@ -57,6 +57,13 @@
       "when": 1797021382087,
       "tag": "0007_portal_friendly_matches_removed_training",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797097689597,
+      "tag": "0008_team_fantasy_private_module",
+      "breakpoints": true
     }
   ]
 }

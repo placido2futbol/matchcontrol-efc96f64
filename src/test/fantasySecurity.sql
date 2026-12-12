@@ -9,7 +9,7 @@ declare
   round uuid := gen_random_uuid();
   other_round uuid := gen_random_uuid();
   access uuid := gen_random_uuid();
-  token text := encode(gen_random_bytes(32), 'hex');
+  token text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
   result jsonb;
   failed boolean;
 begin

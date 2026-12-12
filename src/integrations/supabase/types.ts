@@ -558,6 +558,841 @@ export type Database = {
         }
         Relationships: []
       }
+      fantasy_audit_logs: {
+        Row: {
+          action: string
+          actor: string | null
+          club_id: string | null
+          created_at: string
+          details: Json | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor?: string | null
+          club_id?: string | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          club_id?: string | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_audit_logs_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_awards: {
+        Row: {
+          award: string
+          club_id: string
+          id: string
+          player_name: string
+          reason: string | null
+          round_id: string
+          season: string
+        }
+        ComputedFields: never
+        Insert: {
+          award: string
+          club_id: string
+          id?: string
+          player_name: string
+          reason?: string | null
+          round_id: string
+          season: string
+        }
+        Update: {
+          award?: string
+          club_id?: string
+          id?: string
+          player_name?: string
+          reason?: string | null
+          round_id?: string
+          season?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_awards_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_awards_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_badges: {
+        Row: {
+          club_id: string
+          description: string | null
+          icon: string | null
+          id: string
+          key: string
+          season: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          club_id: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          key: string
+          season: string
+          title: string
+        }
+        Update: {
+          club_id?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          key?: string
+          season?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_badges_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_challenge_progress: {
+        Row: {
+          challenge_id: string
+          completed_at: string | null
+          id: string
+          updated_at: string
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          challenge_id: string
+          completed_at?: string | null
+          id?: string
+          updated_at?: string
+          value?: number
+        }
+        Update: {
+          challenge_id?: string
+          completed_at?: string | null
+          id?: string
+          updated_at?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_challenge_progress_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: true
+            referencedRelation: "fantasy_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_challenges: {
+        Row: {
+          active: boolean
+          badge_key: string | null
+          club_id: string
+          created_at: string
+          deadline: string | null
+          description: string | null
+          id: string
+          key: string
+          manual_progress: number
+          metric: string
+          reward_points: number
+          season: string
+          target: number
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          badge_key?: string | null
+          club_id: string
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          id?: string
+          key: string
+          manual_progress?: number
+          metric: string
+          reward_points?: number
+          season: string
+          target: number
+          title: string
+          user_id?: string
+        }
+        Update: {
+          active?: boolean
+          badge_key?: string | null
+          club_id?: string
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          id?: string
+          key?: string
+          manual_progress?: number
+          metric?: string
+          reward_points?: number
+          season?: string
+          target?: number
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_challenges_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_lineup_players: {
+        Row: {
+          id: string
+          is_bench: boolean
+          lineup_id: string
+          player_name: string
+          slot: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          is_bench?: boolean
+          lineup_id: string
+          player_name: string
+          slot: number
+        }
+        Update: {
+          id?: string
+          is_bench?: boolean
+          lineup_id?: string
+          player_name?: string
+          slot?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_lineup_players_lineup_id_fkey"
+            columns: ["lineup_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_lineups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_lineups: {
+        Row: {
+          access_id: string
+          captain: string | null
+          id: string
+          round_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_id: string
+          captain?: string | null
+          id?: string
+          round_id: string
+          updated_at?: string
+        }
+        Update: {
+          access_id?: string
+          captain?: string | null
+          id?: string
+          round_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_lineups_access_id_fkey"
+            columns: ["access_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_lineups_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_manager_scores: {
+        Row: {
+          access_id: string
+          breakdown: NonNullable<Json>
+          club_id: string
+          id: string
+          manager_name: string
+          points: number
+          round_id: string
+          season: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_id: string
+          breakdown?: NonNullable<Json>
+          club_id: string
+          id?: string
+          manager_name: string
+          points?: number
+          round_id: string
+          season: string
+        }
+        Update: {
+          access_id?: string
+          breakdown?: NonNullable<Json>
+          club_id?: string
+          id?: string
+          manager_name?: string
+          points?: number
+          round_id?: string
+          season?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_manager_scores_access_id_fkey"
+            columns: ["access_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_manager_scores_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_manager_scores_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_nominations: {
+        Row: {
+          award: string
+          created_at: string
+          id: string
+          round_id: string
+          target_name: string
+          voter_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          award: string
+          created_at?: string
+          id?: string
+          round_id: string
+          target_name: string
+          voter_id: string
+        }
+        Update: {
+          award?: string
+          created_at?: string
+          id?: string
+          round_id?: string
+          target_name?: string
+          voter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_nominations_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_nominations_voter_id_fkey"
+            columns: ["voter_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_notifications: {
+        Row: {
+          body: string | null
+          club_id: string
+          created_at: string
+          id: string
+          kind: string
+          round_id: string | null
+          season: string
+          target_name: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          club_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          round_id?: string | null
+          season: string
+          target_name?: string | null
+          title: string
+        }
+        Update: {
+          body?: string | null
+          club_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          round_id?: string | null
+          season?: string
+          target_name?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_notifications_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_notifications_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_player_badges: {
+        Row: {
+          badge_key: string
+          club_id: string
+          earned_at: string
+          id: string
+          player_name: string
+          round_id: string | null
+          season: string
+        }
+        ComputedFields: never
+        Insert: {
+          badge_key: string
+          club_id: string
+          earned_at?: string
+          id?: string
+          player_name: string
+          round_id?: string | null
+          season: string
+        }
+        Update: {
+          badge_key?: string
+          club_id?: string
+          earned_at?: string
+          id?: string
+          player_name?: string
+          round_id?: string | null
+          season?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_player_badges_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_player_badges_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_player_scores: {
+        Row: {
+          breakdown: NonNullable<Json>
+          club_id: string
+          id: string
+          player_name: string
+          points: number
+          round_id: string
+          season: string
+        }
+        ComputedFields: never
+        Insert: {
+          breakdown?: NonNullable<Json>
+          club_id: string
+          id?: string
+          player_name: string
+          points?: number
+          round_id: string
+          season: string
+        }
+        Update: {
+          breakdown?: NonNullable<Json>
+          club_id?: string
+          id?: string
+          player_name?: string
+          points?: number
+          round_id?: string
+          season?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_player_scores_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_player_scores_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_posts: {
+        Row: {
+          author_access_id: string | null
+          author_name: string
+          club_id: string
+          created_at: string
+          hidden: boolean
+          id: string
+          kind: string
+          photo_url: string | null
+          season: string
+          target_name: string | null
+          template_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_access_id?: string | null
+          author_name: string
+          club_id: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          kind: string
+          photo_url?: string | null
+          season: string
+          target_name?: string | null
+          template_key: string
+        }
+        Update: {
+          author_access_id?: string | null
+          author_name?: string
+          club_id?: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          kind?: string
+          photo_url?: string | null
+          season?: string
+          target_name?: string | null
+          template_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_posts_author_access_id_fkey"
+            columns: ["author_access_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_posts_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_reactions: {
+        Row: {
+          access_id: string
+          created_at: string
+          emoji: string
+          id: string
+          post_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_id: string
+          created_at?: string
+          emoji: string
+          id?: string
+          post_id: string
+        }
+        Update: {
+          access_id?: string
+          created_at?: string
+          emoji?: string
+          id?: string
+          post_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_reactions_access_id_fkey"
+            columns: ["access_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_reactions_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_reports: {
+        Row: {
+          access_id: string
+          created_at: string
+          id: string
+          post_id: string
+          reason: string
+          resolved: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          access_id: string
+          created_at?: string
+          id?: string
+          post_id: string
+          reason: string
+          resolved?: boolean
+        }
+        Update: {
+          access_id?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          reason?: string
+          resolved?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_reports_access_id_fkey"
+            columns: ["access_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_reports_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_rounds: {
+        Row: {
+          club_id: string
+          computed_at: string | null
+          confirmed: Json | null
+          created_at: string
+          eligible_voters: string[]
+          id: string
+          lineup_deadline: string | null
+          match_id: string
+          number: number | null
+          season: string
+          status: string
+          team_summary: Json | null
+          updated_at: string
+          user_id: string
+          vote_closes_at: string | null
+          vote_opens_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          club_id: string
+          computed_at?: string | null
+          confirmed?: Json | null
+          created_at?: string
+          eligible_voters?: string[]
+          id?: string
+          lineup_deadline?: string | null
+          match_id: string
+          number?: number | null
+          season: string
+          status?: string
+          team_summary?: Json | null
+          updated_at?: string
+          user_id?: string
+          vote_closes_at?: string | null
+          vote_opens_at?: string | null
+        }
+        Update: {
+          club_id?: string
+          computed_at?: string | null
+          confirmed?: Json | null
+          created_at?: string
+          eligible_voters?: string[]
+          id?: string
+          lineup_deadline?: string | null
+          match_id?: string
+          number?: number | null
+          season?: string
+          status?: string
+          team_summary?: Json | null
+          updated_at?: string
+          user_id?: string
+          vote_closes_at?: string | null
+          vote_opens_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_rounds_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_rounds_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: true
+            referencedRelation: "matches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_settings: {
+        Row: {
+          club_id: string
+          config: NonNullable<Json>
+          enabled: boolean
+          id: string
+          season: string
+          suspended: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          club_id: string
+          config?: NonNullable<Json>
+          enabled?: boolean
+          id?: string
+          season: string
+          suspended?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          club_id?: string
+          config?: NonNullable<Json>
+          enabled?: boolean
+          id?: string
+          season?: string
+          suspended?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_settings_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fantasy_votes: {
+        Row: {
+          created_at: string
+          id: string
+          ratings: NonNullable<Json>
+          round_id: string
+          target_name: string
+          updated_at: string
+          voter_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ratings: NonNullable<Json>
+          round_id: string
+          target_name: string
+          updated_at?: string
+          voter_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ratings?: NonNullable<Json>
+          round_id?: string
+          target_name?: string
+          updated_at?: string
+          voter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_votes_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "fantasy_rounds"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fantasy_votes_voter_id_fkey"
+            columns: ["voter_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fcf_competitions: {
         Row: {
           club_id: string | null
@@ -1084,8 +1919,18 @@ export type Database = {
           team_id: string | null
           token: string
           user_id: string
+          fantasy_live_settings: {
+            club_id: string
+            config: NonNullable<Json>
+            enabled: boolean
+            id: string
+            season: string
+            suspended: boolean
+            updated_at: string
+            user_id: string
+          } | null
         }
-        ComputedFields: never
+        ComputedFields: "fantasy_live_settings"
         Insert: {
           active?: boolean
           club_id: string
@@ -1651,6 +2496,109 @@ export type Database = {
     }
     Functions: {
       ent_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      fantasy_access: {
+        Args: { _token: string }
+        Returns: {
+          active: boolean
+          club_id: string
+          created_at: string
+          dorsal: string | null
+          id: string
+          last_seen_at: string | null
+          player_id: string | null
+          player_name: string
+          role: string
+          season: string
+          team_id: string | null
+          token: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "portal_access"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      fantasy_live_settings: {
+        Args: {
+          _a: Omit<
+            Database["public"]["Tables"]["portal_access"]["Row"],
+            Database["public"]["Tables"]["portal_access"]["ComputedFields"]
+          >
+        }
+        Returns: {
+          club_id: string
+          config: NonNullable<Json>
+          enabled: boolean
+          id: string
+          season: string
+          suspended: boolean
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "portal_access"
+          to: "fantasy_settings"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      fantasy_owns: { Args: { _club: string }; Returns: boolean }
+      fantasy_portal_get: { Args: { _token: string }; Returns: Json }
+      fantasy_post: {
+        Args: {
+          _kind: string
+          _target: string
+          _template: string
+          _token: string
+        }
+        Returns: Json
+      }
+      fantasy_publish_round: {
+        Args: { _payload: Json; _round: string }
+        Returns: Json
+      }
+      fantasy_purge_votes: {
+        Args: { _club: string; _season: string }
+        Returns: number
+      }
+      fantasy_react: {
+        Args: { _emoji: string; _post: string; _token: string }
+        Returns: Json
+      }
+      fantasy_report: {
+        Args: { _post: string; _reason: string; _token: string }
+        Returns: Json
+      }
+      fantasy_round_callup: {
+        Args: { _round: string }
+        Returns: {
+          dorsal: string
+          name: string
+          status: string
+        }[]
+      }
+      fantasy_save_lineup: {
+        Args: {
+          _captain: string
+          _players: Json
+          _round: string
+          _token: string
+        }
+        Returns: Json
+      }
+      fantasy_save_votes: {
+        Args: {
+          _nominations: Json
+          _ratings: Json
+          _round: string
+          _token: string
+        }
+        Returns: Json
+      }
+      fantasy_vote_count: { Args: { _round: string }; Returns: Json }
+      fantasy_vote_summary: { Args: { _round: string }; Returns: Json }
       get_shared_training_session: { Args: { _token: string }; Returns: Json }
       portal_get: { Args: { _token: string }; Returns: Json }
       portal_norm: { Args: { _s: string }; Returns: string }
