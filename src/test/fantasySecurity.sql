@@ -51,6 +51,12 @@ begin
     begin perform public.fantasy_save_lineup(token, round, '[{"name":"Bea"}]', 'Bea'); exception when insufficient_privilege then failed := true; end;
     if not failed then raise exception 'Late lineup allowed'; end if;
     update public.fantasy_rounds set status = 'voting' where id = round;
+    -- Voting cannot start before its configured opening time.
+    update public.fantasy_rounds set vote_opens_at = now()+interval '1 hour' where id = round;
+    failed := false;
+    begin perform public.fantasy_save_votes(token, round, '{"Bea":{"overall":5}}', '{}'); exception when insufficient_privilege then failed := true; end;
+    if not failed then raise exception 'Early vote allowed'; end if;
+    update public.fantasy_rounds set vote_opens_at = now()-interval '1 hour' where id = round;
     -- No self votes.
     failed := false;
     begin perform public.fantasy_save_votes(token, round, '{"Ana":{"effort":5}}', '{}'); exception when invalid_parameter_value then failed := true; end;
@@ -59,11 +65,11 @@ begin
     failed := false;
     begin perform public.fantasy_save_votes(token, round, '{"Clara":{"effort":5}}', '{}'); exception when invalid_parameter_value then failed := true; end;
     if not failed then raise exception 'Nonparticipant rated'; end if;
-    -- Repeated ratings replace prior values and never duplicate.
-    perform public.fantasy_save_votes(token, round, '{"Bea":{"effort":4}}', '{"heart":"Bea"}');
-    perform public.fantasy_save_votes(token, round, '{"Bea":{"effort":5}}', '{"heart":"Bea"}');
+    -- Quick ratings default to one overall score; repeated saves replace it without duplicating.
+    perform public.fantasy_save_votes(token, round, '{"Bea":{"overall":4}}', '{"heart":"Bea"}');
+    perform public.fantasy_save_votes(token, round, '{"Bea":{"overall":5}}', '{"heart":"Bea"}');
     if (select count(*) from public.fantasy_votes where round_id = round) <> 1 then raise exception 'Duplicate votes'; end if;
-    if (select ratings->>'effort' from public.fantasy_votes where round_id = round) <> '5' then raise exception 'Vote update failed'; end if;
+    if (select ratings->>'overall' from public.fantasy_votes where round_id = round) <> '5' then raise exception 'Quick vote update failed'; end if;
     -- Even the coach cannot see partial results.
     failed := false;
     begin perform public.fantasy_vote_summary(round); exception when insufficient_privilege then failed := true; end;

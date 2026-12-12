@@ -64,6 +64,13 @@
       "when": 1797097689597,
       "tag": "0008_team_fantasy_private_module",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797099844023,
+      "tag": "0009_fantasy_quick_vote_default",
+      "breakpoints": true
     }
   ]
 }
