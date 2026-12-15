@@ -71,6 +71,13 @@
       "when": 1797099844023,
       "tag": "0009_fantasy_quick_vote_default",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797318998978,
+      "tag": "0010_fantasy_predictions_private_portal_devices",
+      "breakpoints": true
     }
   ]
 }

@@ -813,6 +813,8 @@ export type Database = {
           access_id: string
           captain: string | null
           id: string
+          pred_away: number | null
+          pred_home: number | null
           round_id: string
           updated_at: string
         }
@@ -821,6 +823,8 @@ export type Database = {
           access_id: string
           captain?: string | null
           id?: string
+          pred_away?: number | null
+          pred_home?: number | null
           round_id: string
           updated_at?: string
         }
@@ -828,6 +832,8 @@ export type Database = {
           access_id?: string
           captain?: string | null
           id?: string
+          pred_away?: number | null
+          pred_home?: number | null
           round_id?: string
           updated_at?: string
         }
@@ -1250,8 +1256,9 @@ export type Database = {
           user_id: string
           vote_closes_at: string | null
           vote_opens_at: string | null
+          fantasy_called_voters: number | null
         }
-        ComputedFields: never
+        ComputedFields: "fantasy_called_voters"
         Insert: {
           club_id: string
           computed_at?: string | null
@@ -1985,6 +1992,39 @@ export type Database = {
           },
         ]
       }
+      portal_devices: {
+        Row: {
+          access_id: string
+          created_at: string
+          device_hash: string
+          id: string
+          last_seen_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_id: string
+          created_at?: string
+          device_hash: string
+          id?: string
+          last_seen_at?: string
+        }
+        Update: {
+          access_id?: string
+          created_at?: string
+          device_hash?: string
+          id?: string
+          last_seen_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_devices_access_id_fkey"
+            columns: ["access_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       portal_settings: {
         Row: {
           club_id: string
@@ -2071,6 +2111,45 @@ export type Database = {
             columns: ["club_id"]
             isOneToOne: false
             referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_visits: {
+        Row: {
+          access_id: string
+          id: string
+          last_seen_at: string
+          seconds: number
+          started_at: string
+          tab_opens: NonNullable<Json>
+          tab_seconds: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          access_id: string
+          id: string
+          last_seen_at?: string
+          seconds?: number
+          started_at?: string
+          tab_opens?: NonNullable<Json>
+          tab_seconds?: NonNullable<Json>
+        }
+        Update: {
+          access_id?: string
+          id?: string
+          last_seen_at?: string
+          seconds?: number
+          started_at?: string
+          tab_opens?: NonNullable<Json>
+          tab_seconds?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_visits_access_id_fkey"
+            columns: ["access_id"]
+            isOneToOne: false
+            referencedRelation: "portal_access"
             referencedColumns: ["id"]
           },
         ]
@@ -2520,6 +2599,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      fantasy_called_voters: {
+        Args: {
+          _r: Omit<
+            Database["public"]["Tables"]["fantasy_rounds"]["Row"],
+            Database["public"]["Tables"]["fantasy_rounds"]["ComputedFields"]
+          >
+        }
+        Returns: number
+      }
       fantasy_live_settings: {
         Args: {
           _a: Omit<
@@ -2588,6 +2676,17 @@ export type Database = {
         }
         Returns: Json
       }
+      fantasy_save_prediction: {
+        Args: {
+          _away: number
+          _home: number
+          _mvp: string
+          _round: string
+          _scorers: Json
+          _token: string
+        }
+        Returns: Json
+      }
       fantasy_save_votes: {
         Args: {
           _nominations: Json
@@ -2599,9 +2698,61 @@ export type Database = {
       }
       fantasy_vote_count: { Args: { _round: string }; Returns: Json }
       fantasy_vote_summary: { Args: { _round: string }; Returns: Json }
+      fantasy_voter_kind: {
+        Args: {
+          _a: Omit<
+            Database["public"]["Tables"]["portal_access"]["Row"],
+            Database["public"]["Tables"]["portal_access"]["ComputedFields"]
+          >
+          _r: Omit<
+            Database["public"]["Tables"]["fantasy_rounds"]["Row"],
+            Database["public"]["Tables"]["fantasy_rounds"]["ComputedFields"]
+          >
+          _s: Omit<
+            Database["public"]["Tables"]["fantasy_settings"]["Row"],
+            Database["public"]["Tables"]["fantasy_settings"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
       get_shared_training_session: { Args: { _token: string }; Returns: Json }
+      portal_device_hash: { Args: { _dev: string }; Returns: string }
       portal_get: { Args: { _token: string }; Returns: Json }
+      portal_jsonb_add: { Args: { a: Json; b: Json }; Returns: Json }
       portal_norm: { Args: { _s: string }; Returns: string }
+      portal_open: { Args: { _token: string }; Returns: Json }
+      portal_ping: {
+        Args: { _opens: Json; _tabs: Json; _token: string; _visit: string }
+        Returns: undefined
+      }
+      portal_resolve: {
+        Args: { _token: string }
+        Returns: {
+          active: boolean
+          club_id: string
+          created_at: string
+          dorsal: string | null
+          id: string
+          last_seen_at: string | null
+          player_id: string | null
+          player_name: string
+          role: string
+          season: string
+          team_id: string | null
+          token: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "portal_access"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      portal_split: {
+        Args: { _token: string }
+        Returns: Record<string, unknown>
+      }
     }
     Enums: {
       [_ in never]: never
