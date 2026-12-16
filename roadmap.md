@@ -1,4 +1,4 @@
-# Lista de votantes de Fantasy
-- [x] Revisar la función y sus permisos de acceso.
-- [x] Aplicar la función con las pruebas de seguridad transaccionales.
-- [x] Comprobar que no quedan datos de prueba ni cambios de interfaz.
+# MVP visible en Fantasy
+- [x] Revisar el adjunto y conservar los filtros de privacidad y publicación.
+- [x] Aplicar el cambio con pruebas de MVP publicado y reconocimientos privados.
+- [x] Comprobar permisos, ausencia de datos de prueba e interfaz intacta.

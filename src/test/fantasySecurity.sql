@@ -112,6 +112,12 @@ begin
     if (select sum(points) from public.fantasy_player_scores where round_id = round) <> 7 then raise exception 'Points duplicated'; end if;
     -- Expanded voters are controlled by settings; only called players count as participation.
     update public.fantasy_rounds set status = 'voting', vote_closes_at = now()+interval '1 hour' where id = round;
+    -- Awards remain hidden until their round is published.
+    insert into public.fantasy_awards (round_id, club_id, season, award, player_name, reason) values
+      (round, club, '__fantasy_test__', 'mvp', 'Bea', 'MVP de la jornada'),
+      (round, club, '__fantasy_test__', 'heart', 'Bea', 'Reconeixement privat');
+    result := public.fantasy_portal_get(token);
+    if result->'awards' <> '[]'::jsonb then raise exception 'Unpublished MVP exposed'; end if;
     insert into public.portal_access (id,user_id,club_id,season,player_name,token,role) values
       (board_access,owner_id,club,'__fantasy_test__','Junta',repeat('d',64),'board'),
       (squad_access,owner_id,club,'__fantasy_test__','Clara',repeat('e',64),'player');
@@ -135,6 +141,14 @@ begin
     result := public.fantasy_vote_summary(round);
     if (result->'ratings'->0->'median') ? 'effort' then raise exception 'Sparse criterion exposed'; end if;
     if not ((result->'ratings'->0->'median') ? 'overall') then raise exception 'Valid aggregate missing'; end if;
+    -- Once published, everyone sees the MVP but not another player's private recognition.
+    result := public.fantasy_portal_get(token);
+    if not exists (select 1 from jsonb_array_elements(result->'awards') a where a->>'award' = 'mvp' and a->>'name' = 'Bea') then
+      raise exception 'Published MVP not shared';
+    end if;
+    if exists (select 1 from jsonb_array_elements(result->'awards') a where a->>'award' = 'heart') then
+      raise exception 'Private recognition exposed';
+    end if;
     -- Coach preview never takes a phone or counts a visit.
     perform public.portal_open(token);
     if exists (select 1 from public.portal_devices where access_id = access) then raise exception 'Coach claimed phone'; end if;

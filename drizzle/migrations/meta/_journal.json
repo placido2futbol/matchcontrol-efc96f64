@@ -85,6 +85,13 @@
       "when": 1797410271963,
       "tag": "0011_fantasy_round_voters",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797415103618,
+      "tag": "0012_fantasy_public_mvp",
+      "breakpoints": true
     }
   ]
 }
