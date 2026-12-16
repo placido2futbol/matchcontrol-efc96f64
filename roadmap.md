@@ -1,5 +1,4 @@
-# Fantasy y portal móvil
-- [x] Revisar y corregir el SQL conservando las protecciones existentes.
-- [x] Aplicar pronósticos, votantes ampliados, vinculación móvil y visitas privadas.
-- [x] Ejecutar pruebas transaccionales y comprobar permisos y ausencia de datos de prueba.
-- [x] Guardar cambios sin modificar la interfaz.
+# Lista de votantes de Fantasy
+- [x] Revisar la función y sus permisos de acceso.
+- [x] Aplicar la función con las pruebas de seguridad transaccionales.
+- [x] Comprobar que no quedan datos de prueba ni cambios de interfaz.

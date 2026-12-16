@@ -28,6 +28,9 @@ begin
   if has_function_privilege('anon', 'public.fantasy_round_callup(uuid)', 'EXECUTE') or has_function_privilege('authenticated', 'public.fantasy_access(text)', 'EXECUTE') then
     raise exception 'Private helpers must not be directly callable';
   end if;
+  if has_function_privilege('anon', 'public.fantasy_round_voters(uuid)', 'EXECUTE') or not has_function_privilege('authenticated', 'public.fantasy_round_voters(uuid)', 'EXECUTE') then
+    raise exception 'Voter list has incorrect API grants';
+  end if;
   if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relname like 'fantasy_%' and c.relkind = 'r' and not c.relrowsecurity) then
     raise exception 'Every Fantasy table needs RLS';
   end if;
@@ -116,6 +119,9 @@ begin
     perform public.fantasy_save_votes(repeat('e',64), round, '{"Bea":{"overall":3}}', '{}');
     result := public.fantasy_vote_count(round);
     if (result->>'voters')::int <> 1 or (result->>'others')::int <> 2 then raise exception 'Participation counts expanded voters'; end if;
+    if cardinality(public.fantasy_round_voters(round)) <> 2 or not public.fantasy_round_voters(round) @> array['Ana','Clara']::text[] then
+      raise exception 'Voter list includes the wrong people';
+    end if;
     update public.fantasy_settings set config = config || '{"vote_squad":false,"vote_board":false}' where club_id = club;
     failed := false;
     begin perform public.fantasy_save_votes(repeat('d',64), round, '{"Bea":{"overall":5}}', '{}'); exception when insufficient_privilege then failed := true; end;
@@ -160,6 +166,9 @@ begin
     failed := false;
     begin perform public.fantasy_vote_summary(round); exception when insufficient_privilege then failed := true; end;
     if not failed then raise exception 'Other user read the summary'; end if;
+    failed := false;
+    begin perform public.fantasy_round_voters(round); exception when insufficient_privilege then failed := true; end;
+    if not failed then raise exception 'Other user read the voter list'; end if;
     raise exception using errcode = 'ZX001', message = 'Fantasy security tests passed; discard test data';
   exception when sqlstate 'ZX001' then
     raise notice 'Fantasy security tests passed; all test records rolled back';

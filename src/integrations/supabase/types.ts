@@ -2667,6 +2667,7 @@ export type Database = {
           status: string
         }[]
       }
+      fantasy_round_voters: { Args: { _round: string }; Returns: string[] }
       fantasy_save_lineup: {
         Args: {
           _captain: string
